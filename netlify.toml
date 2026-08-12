@@ -1,0 +1,29 @@
+# Un site strictement statique : rien à compiler, rien à installer.
+#
+# `publish = "."` parce que les pages sont à la racine du dépôt. Une commande de construction vide
+# évite que Netlify cherche un `package.json` et échoue faute d'en trouver un.
+[build]
+  publish = "."
+  command = ""
+
+# Les en-têtes de sécurité que tout site public devrait porter. Aucun script, aucune ressource
+# externe : la politique la plus stricte ne coûte rien ici, et fait taire les avertissements des
+# navigateurs comme des auditeurs.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+
+# Des adresses courtes, pour ce qu'on recopie à la main dans App Store Connect.
+[[redirects]]
+  from = "/confidentialite"
+  to = "/confidentialite.html"
+  status = 200
+
+[[redirects]]
+  from = "/cgu"
+  to = "/cgu.html"
+  status = 200
