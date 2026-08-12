@@ -50,3 +50,4 @@ farmconnect.fr ouvrirait l'application quand elle est là, et proposerait le mag
 | --- | --- |
 | Privacy Policy URL | `https://farmconnect.fr/confidentialite` |
 | Support URL | `https://farmconnect.fr/` |
+# farm-connect-legal
