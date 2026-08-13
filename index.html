@@ -3,66 +3,255 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Assistance — Farm Connect</title>
-<meta name="description" content="Farm Connect — application de gestion pour exploitations agricoles. Assistance." />
+<title>Farm Connect — Partenaire de votre exploitation</title>
+<meta name="description" content="L'application qui centralise la gestion de votre exploitation : matériels et entretiens, collaborateurs et tâches journalières, parcelles, stocks et messagerie interne." />
+<meta property="og:title" content="Farm Connect" />
+<meta property="og:description" content="L'application qui centralise la gestion de votre exploitation." />
+<meta property="og:image" content="captures/1-accueil.jpg" />
+<link rel="icon" href="captures/icone.jpg" />
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-         color:#1b2b21; background:#F3F4EF; line-height:1.65; }
-  header { background:#24563D; color:#fff; padding:28px 20px 22px; }
-  header .interieur, main, footer { max-width:760px; margin:0 auto; }
-  h1 { margin:0; font-size:24px; }
-  .sous { opacity:.85; font-size:14px; margin-top:6px; }
-  nav { margin-top:16px; display:flex; gap:14px; flex-wrap:wrap; }
-  nav a { color:#fff; opacity:.8; text-decoration:none; font-size:14px;
-          border-bottom:1px solid transparent; padding-bottom:2px; }
-  nav a.actif, nav a:hover { opacity:1; border-bottom-color:#fff; }
-  main { padding:28px 20px 40px; }
-  section { background:#fff; border-radius:14px; padding:20px 22px; margin-bottom:14px; }
-  h2 { font-size:16px; margin:0 0 10px; color:#24563D; }
-  p { margin:0 0 10px; font-size:15px; }
-  ul { margin:0 0 10px; padding-left:20px; font-size:15px; }
-  li { margin-bottom:4px; }
-  a { color:#24563D; }
-  footer { padding:0 20px 50px; font-size:13px; color:#6b7a71; }
-  @media (prefers-color-scheme: dark) {
-    body { background:#121814; color:#E6EAE7; }
-    section { background:#1B231D; }
-    h2, a { color:#8FBF9F; }
-    footer { color:#8a968f; }
+  :root {
+    --vert:#24563D; --vert-clair:#3F8424; --fond:#F3F4EF; --encre:#1b2b21;
+    --gris:#6b7a71; --carte:#fff; --bord:#e3e8e4;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         color:var(--encre); background:var(--fond); line-height:1.65; }
+
+  /* ── Barre ─────────────────────────────────────────────────────────── */
+  header { position:sticky; top:0; z-index:50; background:rgba(243,244,239,.82);
+           backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:border-color .3s; }
+  header.pose { border-bottom-color:var(--bord); }
+  .barre { max-width:1080px; margin:0 auto; padding:14px 22px; display:flex; align-items:center; gap:14px; }
+  .marque { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--vert); font-size:17px;
+            text-decoration:none; }
+  .marque img { width:32px; height:32px; border-radius:8px; }
+  nav { margin-left:auto; display:flex; gap:20px; }
+  nav a { color:var(--gris); text-decoration:none; font-size:14px; transition:color .2s; }
+  nav a:hover { color:var(--vert); }
+  @media (max-width:720px){ nav{display:none} }
+
+  /* ── Section d'ouverture ───────────────────────────────────────────── */
+  .hero { max-width:1080px; margin:0 auto; padding:72px 22px 40px;
+          display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  @media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:44px; text-align:center} }
+  .hero h1 { font-size:clamp(30px,5vw,50px); line-height:1.12; letter-spacing:-.02em; }
+  .hero h1 em { font-style:normal; color:var(--vert-clair); }
+  .hero .accroche { margin-top:18px; font-size:18px; color:var(--gris); max-width:34ch; }
+  @media (max-width:860px){ .hero .accroche{margin-inline:auto} }
+  .actions { margin-top:30px; display:flex; gap:12px; flex-wrap:wrap; }
+  @media (max-width:860px){ .actions{justify-content:center} }
+  .bouton { display:inline-flex; align-items:center; gap:9px; padding:14px 24px; border-radius:999px;
+            font-weight:600; font-size:15px; text-decoration:none; transition:transform .2s, box-shadow .2s; }
+  .bouton.plein { background:var(--vert); color:#fff; box-shadow:0 10px 24px rgba(36,86,61,.25); }
+  .bouton.plein:hover { transform:translateY(-2px); box-shadow:0 14px 30px rgba(36,86,61,.3); }
+  .bouton.borde { border:1.5px solid var(--vert); color:var(--vert); }
+  .bouton.borde:hover { background:rgba(36,86,61,.06); }
+  .bouton.eteint { border:1.5px solid var(--bord); color:var(--gris); cursor:default; }
+
+  /* ── Le téléphone ──────────────────────────────────────────────────── */
+  .cadre { justify-self:center; position:relative; width:min(300px,74vw); }
+  .cadre img { width:100%; border-radius:34px; display:block;
+               box-shadow:0 30px 70px rgba(13,40,29,.28), 0 0 0 9px #12160f, 0 0 0 10px #2c332a; }
+  .halo { position:absolute; inset:-14% -22%; z-index:-1; border-radius:50%;
+          background:radial-gradient(circle, rgba(63,132,36,.24), transparent 68%); filter:blur(26px); }
+
+  /* ── Sections ──────────────────────────────────────────────────────── */
+  section { max-width:1080px; margin:0 auto; padding:64px 22px; }
+  .titre-section { font-size:clamp(24px,3.4vw,34px); letter-spacing:-.01em; }
+  .sous-section { color:var(--gris); margin-top:10px; max-width:56ch; }
+
+  .benefices { margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .benefice { background:var(--carte); border:1px solid var(--bord); border-radius:18px; padding:24px;
+              transition:transform .25s, box-shadow .25s; }
+  .benefice:hover { transform:translateY(-4px); box-shadow:0 16px 34px rgba(13,40,29,.09); }
+  .benefice .emo { font-size:26px; }
+  .benefice h3 { margin:12px 0 8px; font-size:17px; color:var(--vert); }
+  .benefice p { font-size:14.5px; color:var(--gris); }
+
+  /* ── Les écrans ────────────────────────────────────────────────────── */
+  .ecrans { margin-top:36px; display:flex; gap:26px; overflow-x:auto; padding:10px 4px 26px;
+            scroll-snap-type:x mandatory; scrollbar-width:thin; }
+  .ecran { flex:0 0 auto; width:236px; scroll-snap-align:center; text-align:center; }
+  .ecran img { width:100%; border-radius:26px; display:block;
+               box-shadow:0 18px 40px rgba(13,40,29,.18), 0 0 0 7px #12160f, 0 0 0 8px #2c332a;
+               transition:transform .3s; }
+  .ecran:hover img { transform:translateY(-6px) scale(1.02); }
+  .ecran h4 { margin-top:16px; font-size:15px; color:var(--vert); }
+  .ecran p { font-size:13px; color:var(--gris); margin-top:4px; }
+
+  /* ── Contact ───────────────────────────────────────────────────────── */
+  .contact { background:var(--vert); color:#fff; border-radius:26px; padding:44px 32px; margin:0 22px 64px;
+             max-width:1036px; margin-inline:auto; }
+  .contact h2 { font-size:clamp(22px,3vw,30px); }
+  .contact p { color:rgba(255,255,255,.78); margin-top:10px; max-width:52ch; }
+  form { margin-top:26px; display:grid; gap:12px; grid-template-columns:1fr 1fr; }
+  form label { display:flex; flex-direction:column; gap:6px; font-size:13px; color:rgba(255,255,255,.8); }
+  form .large { grid-column:1/-1; }
+  input, textarea { font:inherit; font-size:15px; padding:12px 14px; border-radius:12px; border:none;
+                    background:rgba(255,255,255,.12); color:#fff; }
+  input::placeholder, textarea::placeholder { color:rgba(255,255,255,.45); }
+  input:focus, textarea:focus { outline:2px solid rgba(255,255,255,.55); }
+  textarea { min-height:110px; resize:vertical; }
+  form button { grid-column:1/-1; justify-self:start; background:#fff; color:var(--vert); border:none;
+                padding:14px 28px; border-radius:999px; font-weight:600; font-size:15px; cursor:pointer;
+                transition:transform .2s; }
+  form button:hover { transform:translateY(-2px); }
+  @media (max-width:640px){ form{grid-template-columns:1fr} }
+  .coord { margin-top:24px; display:flex; gap:22px; flex-wrap:wrap; font-size:14px; }
+  .coord a { color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); }
+
+  /* ── Pied ──────────────────────────────────────────────────────────── */
+  footer { border-top:1px solid var(--bord); }
+  .pied { max-width:1080px; margin:0 auto; padding:32px 22px; display:flex; gap:18px; flex-wrap:wrap;
+          font-size:13px; color:var(--gris); }
+  .pied a { color:var(--gris); text-decoration:none; }
+  .pied a:hover { color:var(--vert); }
+  .pied .droite { margin-left:auto; }
+
+  /* ── Apparitions ───────────────────────────────────────────────────── */
+  .anim { opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.22,.61,.36,1),
+                                                          transform .7s cubic-bezier(.22,.61,.36,1); }
+  .anim.vu { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .anim { opacity:1; transform:none; transition:none; }
+    .benefice:hover, .ecran:hover img, .bouton:hover, form button:hover { transform:none; }
   }
 </style>
 </head>
 <body>
-<header><div class="interieur">
-  <h1>Farm Connect</h1>
-  <div class="sous">Application de gestion pour exploitations agricoles</div>
-  <nav><a href="index.html" class="actif">Assistance</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">Conditions d'utilisation</a><a href="suppression-compte.html">Supprimer compte ou données</a></nav>
-</div></header>
-<main>
-<section><h2>Nous joindre</h2>
-<p>Une question, un problème technique, une demande d'abonnement ?</p>
-<p>Écrivez à prestagriservices@hotmail.com ou appelez le +33 6 30 76 49 28. Nous répondons sous un jour ouvré.</p>
-<p>Depuis l'application, le bouton rond au casque, en bas à droite de la page « Mon compte », ouvre une conversation directe avec l'éditeur : c'est le chemin le plus rapide, et l'échange reste consultable ensuite.</p></section>
-<section><h2>Ce que fait Farm Connect</h2>
-<p>Farm Connect est une application professionnelle destinée aux exploitations agricoles, aux entreprises de travaux agricoles et aux CUMA.</p><ul><li>Parc de matériels et d'outils, avec leurs caractéristiques</li><li>Programmation, suivi et historique des entretiens</li><li>Références de pièces détachées et fournisseurs</li><li>Parcelles, interventions et campagnes de récolte</li><li>Stocks : carburant, céréales, produits phytosanitaires</li><li>Heures de travail et programmes journaliers</li><li>Messagerie interne entre collaborateurs</li></ul></section>
-<section><h2>Rejoindre une exploitation</h2>
-<p>Votre employeur vous a invité ? Vous recevez un code à huit signes, par e-mail ou de sa main.</p>
-<p>Si le code vous est arrivé par e-mail : ouvrez Farm Connect, appuyez sur « J'ai un code d'invitation » sous le bouton de connexion, saisissez votre adresse et le code. Vous choisirez votre mot de passe dans la foulée si vous n'avez pas encore de compte.</p>
-<p>Si le code vous a été transmis autrement : il vous faut d'abord un compte. Créez-le depuis l'écran de connexion, confirmez votre adresse e-mail, et le code sera utilisé automatiquement à votre arrivée.</p>
-<p>Un code vaut quarante-huit heures et ne sert qu'une fois. Passé ce délai, demandez-en un nouveau à votre administrateur.</p></section>
-<section><h2>Signaler un contenu</h2>
-<p>Chaque conversation à deux permet de signaler son interlocuteur et de le bloquer, depuis les boutons en haut de l'écran.</p>
-<p>Un signalement est examiné sous vingt-quatre heures et peut conduire à la suspension de l'accès concerné. Vous pouvez aussi écrire directement à prestagriservices@hotmail.com.</p></section>
-<section><h2>Supprimer votre compte</h2>
-<p>La suppression se fait depuis l'application : « Mon compte », tout en bas, « Actions irréversibles », puis « Supprimer mon compte ».</p>
-<p>Elle prend effet aussitôt — l'accès est fermé — et devient définitive au bout de trente jours. Vous pouvez l'annuler à tout moment pendant ce délai en vous reconnectant.</p></section>
-</main>
+
+<header id="barre">
+  <div class="barre">
+    <a class="marque" href="index.html"><img src="captures/icone.jpg" alt="" /> Farm Connect</a>
+    <nav>
+      <a href="#fonctions">Fonctions</a>
+      <a href="#ecrans">L’application</a>
+      <a href="#contact">Contact</a>
+      <a href="assistance.html">Assistance</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="anim">
+    <h1>L’application qui <em>centralise</em> la gestion de votre exploitation</h1>
+    <p class="accroche">Partenaire de votre exploitation, de l’atelier jusqu’aux parcelles.</p>
+    <div class="actions">
+      <a class="bouton plein" href="#contact">Demander une démonstration</a>
+      <span class="bouton eteint">App Store · bientôt</span>
+      <span class="bouton eteint">Google Play · bientôt</span>
+    </div>
+  </div>
+  <div class="cadre anim">
+    <div class="halo"></div>
+    <img src="captures/1-accueil.jpg" alt="L’accueil de Farm Connect" />
+  </div>
+</div>
+
+<section id="fonctions">
+  <h2 class="titre-section anim">Tout ce que gère une exploitation, au même endroit</h2>
+  <p class="sous-section anim">Un carnet d’entretien, un registre parcellaire, un suivi d’heures et une
+     messagerie. Séparés, ils se perdent ; ensemble, ils se répondent.</p>
+  <div class="benefices">
+    
+    <div class="benefice anim">
+      <div class="emo">🚜</div>
+      <h3>Matériels et entretiens</h3>
+      <p>Machines, outils et barres de coupe. Les entretiens se programment au compteur ou à la date, et le carnet de chaque engin s’exporte en PDF — celui qu’un acheteur ou un expert demande.</p>
+    </div>
+    <div class="benefice anim">
+      <div class="emo">👥</div>
+      <h3>Collaborateurs et tâches journalières</h3>
+      <p>Chacun voit ce qu’il a à faire aujourd’hui. Les heures se saisissent, se valident et se relèvent au mois. Le nombre de collaborateurs est illimité.</p>
+    </div>
+    <div class="benefice anim">
+      <div class="emo">🌱</div>
+      <h3>Pilotage des parcelles</h3>
+      <p>Cultures, surfaces, interventions, produits et doses. Le registre parcellaire se sort en PDF, prêt pour un contrôle.</p>
+    </div>
+    <div class="benefice anim">
+      <div class="emo">💬</div>
+      <h3>Messagerie interne</h3>
+      <p>Photos, fichiers, messages vocaux et points GPS, entre les seules personnes de votre exploitation. Avec les accusés de lecture, pour savoir si la consigne est passée.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ecrans">
+  <h2 class="titre-section anim">L’application, écran par écran</h2>
+  <p class="sous-section anim">Faites glisser pour parcourir.</p>
+  <div class="ecrans">
+    
+    <figure class="ecran anim">
+      <img src="captures/1-accueil.jpg" alt="Accueil" loading="lazy" />
+      <h4>Accueil</h4>
+      <p>Créer une fiche, suivre les heures, ouvrir le planning du jour.</p>
+    </figure>
+    <figure class="ecran anim">
+      <img src="captures/2-materiels.jpg" alt="Matériels" loading="lazy" />
+      <h4>Matériels</h4>
+      <p>Le parc complet, avec les compteurs à jour.</p>
+    </figure>
+    <figure class="ecran anim">
+      <img src="captures/3-entretiens.jpg" alt="Entretiens" loading="lazy" />
+      <h4>Entretiens</h4>
+      <p>Programmés, réalisés, et les pièces qui vont avec.</p>
+    </figure>
+    <figure class="ecran anim">
+      <img src="captures/4-parcelles.jpg" alt="Parcelles" loading="lazy" />
+      <h4>Parcelles</h4>
+      <p>Cultures et surfaces, récolte par récolte.</p>
+    </figure>
+    <figure class="ecran anim">
+      <img src="captures/5-stocks.jpg" alt="Stocks" loading="lazy" />
+      <h4>Stocks</h4>
+      <p>Carburant, céréales, produits phytosanitaires.</p>
+    </figure>
+    <figure class="ecran anim">
+      <img src="captures/6-fournisseurs.jpg" alt="Fournisseurs" loading="lazy" />
+      <h4>Fournisseurs</h4>
+      <p>Les contacts de l’atelier, appelables d’un doigt.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="anim">
+    <h2>Parlons de votre exploitation</h2>
+    <p>Écrivez-nous : nous vous rappelons, nous vous montrons l’application, et nous vous envoyons la
+       documentation complète.</p>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="piege">
+      <input type="hidden" name="form-name" value="contact" />
+      <p style="display:none"><label>Ne rien écrire ici <input name="piege" /></label></p>
+      <label>Nom <input type="text" name="nom" required placeholder="Votre nom" /></label>
+      <label>Exploitation <input type="text" name="exploitation" placeholder="Nom de la ferme" /></label>
+      <label>E-mail <input type="email" name="email" required placeholder="vous@exemple.fr" /></label>
+      <label>Téléphone <input type="tel" name="telephone" placeholder="06 00 00 00 00" /></label>
+      <label class="large">Message <textarea name="message" placeholder="Nombre de matériels, de collaborateurs, ce que vous cherchez à suivre…"></textarea></label>
+      <button type="submit">Envoyer</button>
+    </form>
+    <div class="coord">
+      <span>✉ <a href="mailto:prestagriservices@hotmail.com">prestagriservices@hotmail.com</a></span>
+      <span>☎ <a href="tel:+33630764928">+33 6 30 76 49 28</a></span>
+    </div>
+  </div>
+</section>
+
 <footer>
-  PREST AGRI SERVICES — SAS · SIRET 107 180 861 00018<br />
-  24 route de Mainneville, 27150 Longchamps, France<br />
-  <a href="mailto:prestagriservices@hotmail.com">prestagriservices@hotmail.com</a> · +33 6 30 76 49 28
+  <div class="pied">
+    <span>© 2026 PREST AGRI SERVICES — SAS · SIRET 107 180 861 00018</span>
+    <span class="droite">
+      <a href="assistance.html">Assistance</a> ·
+      <a href="cgu.html">Conditions d’utilisation</a> ·
+      <a href="confidentialite.html">Confidentialité</a> ·
+      <a href="suppression-compte.html">Supprimer son compte</a>
+    </span>
+  </div>
 </footer>
+
+<script src="site.js" defer></script>
 </body>
 </html>

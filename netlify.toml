@@ -6,16 +6,25 @@
   publish = "."
   command = ""
 
-# Les en-têtes de sécurité que tout site public devrait porter. Aucun script, aucune ressource
-# externe : la politique la plus stricte ne coûte rien ici, et fait taire les avertissements des
-# navigateurs comme des auditeurs.
+# Les en-têtes de sécurité que tout site public devrait porter.
+#
+# La politique était « rien du tout » tant que le site ne portait que du texte. La vitrine a ajouté
+# deux besoins, et deux seulement : un script d'animation et l'envoi du formulaire de contact.
+#
+# `script-src 'self'` et non `'unsafe-inline'` — c'est pour cela que le script vit dans son propre
+# fichier plutôt qu'au milieu de la page. Autoriser les scripts en ligne rouvrirait la porte que
+# cette politique existe pour fermer, et pour trente lignes d'animation.
+#
+# `form-action 'self'` parce que Netlify reçoit les formulaires sur le domaine lui-même. Sans cette
+# ligne, le bouton « Envoyer » n'aurait rien fait — silencieusement, comme toujours avec une
+# politique trop stricte.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "no-referrer"
-    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'"
 
 # Des adresses courtes, pour ce qu'on recopie à la main dans App Store Connect.
 [[redirects]]
@@ -26,4 +35,14 @@
 [[redirects]]
   from = "/cgu"
   to = "/cgu.html"
+  status = 200
+
+[[redirects]]
+  from = "/assistance"
+  to = "/assistance.html"
+  status = 200
+
+[[redirects]]
+  from = "/suppression-compte"
+  to = "/suppression-compte.html"
   status = 200
